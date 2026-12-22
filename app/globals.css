@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Corner layout: only when there is room beside the hanging badge. */
+@custom-variant wide (@media (width >= 1024px) and (min-aspect-ratio: 5/4));
+/* Everything else (phones, tablets, narrow windows): the badge alone, holding all the content. */
+@custom-variant compact (@media not all and (width >= 1024px) and (min-aspect-ratio: 5/4));
+
+/* The corner layout on a short laptop window: same content, tighter rows. */
+@custom-variant short (@media (width >= 1024px) and (min-aspect-ratio: 5/4) and (height < 780px));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-blue: var(--blue);
+  --color-green: var(--green);
+  --color-live: var(--live);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-geist-pixel-square);
+}
+
+/* Registered so the page can fade from one side's color to the other as the badge turns. */
+@property --live {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8db8e8;
+}
+
+/* Near-black with a little of the suit's navy. Blue and green are the two sides of the badge. */
+:root {
+  --background: #0a0c13;
+  --foreground: #e9eef6;
+  --surface: #161a26;
+  --muted-foreground: #8f99ad;
+  --border: rgb(233 238 246 / 0.12);
+  --blue: #8db8e8;
+  --green: #86d3a2;
+  --live: var(--blue);
+  color-scheme: dark;
+  transition: --live 0.6s;
+}
+:root[data-live="back"] {
+  --live: var(--green);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  ::selection {
+    background: var(--live);
+    color: var(--background);
+  }
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* The work rows open smoothly where the browser can animate to a natural height. */
+@media (prefers-reduced-motion: no-preference) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.25s ease-out,
+      content-visibility 0.25s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}

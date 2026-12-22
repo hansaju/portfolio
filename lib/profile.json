@@ -1,0 +1,47 @@
+{
+  "name": "Muhammed Sajad",
+  "given": "Muhammed",
+  "family": "Sajad",
+  "role": "Cloud & DevOps engineer",
+  "bio": "I build AWS infrastructure and the pipelines that ship to it. Cloud costs down 25%, releases with no downtime.",
+  "place": "Kerala, India",
+  "company": { "name": "TechBrein Solutions", "since": "since May 2024" },
+  "work": [
+    {
+      "name": "Zero-downtime releases",
+      "meta": "CodeDeploy",
+      "note": "GitHub Actions builds and tests every push, then CodeDeploy rolls it out blue/green across EC2 Auto Scaling groups."
+    },
+    {
+      "name": "MCP and AI services",
+      "meta": "ECS Fargate",
+      "note": "Two backend microservices shipped to Fargate from CI: Docker build, ECR push, ECS update. A Voice AI service runs on ECS too."
+    },
+    {
+      "name": "DevSecOps pipeline",
+      "meta": "Jenkins",
+      "note": "Jenkins with SonarQube code analysis and Trivy vulnerability scans, deploying to IIS servers."
+    },
+    {
+      "name": "On-premises to AWS",
+      "meta": "EC2, RDS, S3",
+      "note": "Moved web applications and MySQL databases off local servers, for better scaling, security and performance."
+    },
+    {
+      "name": "AWS to Google Cloud",
+      "meta": "GKE",
+      "note": "Assessed and led the move to Compute Engine, Cloud Storage and GKE, with matching networking and IAM policies."
+    }
+  ],
+  "contact": [
+    { "name": "Email", "url": "mailto:sajuhosty@gmail.com", "copy": "sajuhosty@gmail.com", "meta": "sajuhosty@gmail.com" },
+    { "name": "Phone", "url": "tel:+918943871826", "copy": "+918943871826", "meta": "+91 89438 71826" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/muhammed-sajad-159302292", "meta": "Profile" }
+  ],
+  "credentials": [
+    { "name": "AWS DevOps Engineer, Professional", "meta": "2025" },
+    { "name": "AWS SysOps Administrator, Associate", "meta": "2024" },
+    { "name": "BSc Computer Science, Delhi University", "meta": "2023" }
+  ],
+  "stack": ["AWS", "Terraform", "Docker", "ECS", "EKS", "GitHub Actions", "Jenkins", "Trivy", "Prometheus", "Grafana", "Python", "Bash"]
+}
