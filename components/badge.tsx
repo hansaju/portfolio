@@ -29,7 +29,7 @@ const BASE = {
   finish: "glossy",
   cornerRadius: 0.3,
   anchor: "center",
-  strapColor: "#10152a",
+  strapColor: "#8db8e8",
   strapWidth: 0.65,
   metal: "silver",
   gravity: 1,
@@ -150,7 +150,7 @@ export function Badge() {
         <button
           type="button"
           onClick={flip}
-          className="pointer-events-auto inline-flex h-11 items-center gap-2 rounded-full bg-foreground pr-5 pl-4 text-[15px] font-medium text-background"
+          className="pointer-events-auto inline-flex h-11 items-center gap-2 rounded-full border border-foreground/15 bg-surface pr-5 pl-4 text-[15px] font-medium"
         >
           <IconRotate
             aria-hidden="true"
@@ -164,10 +164,10 @@ export function Badge() {
       {/* What a tapped row on the phone badge has to say. */}
       <div aria-live="polite" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 wide:hidden">
         {open && (
-          <div className="pointer-events-auto mx-auto flex max-w-md items-start gap-3 rounded-2xl bg-foreground p-5 pr-3 text-background">
+          <div className="pointer-events-auto mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-foreground/15 bg-surface p-5 pr-3">
             <div className="min-w-0 flex-1">
               <p className="text-[16px] font-medium">{open.label}</p>
-              {open.note && <p className="mt-1.5 text-[15px] leading-relaxed text-background/80">{open.note}</p>}
+              {open.note && <p className="mt-1.5 text-[15px] leading-relaxed text-foreground/80">{open.note}</p>}
               {open.url && (
                 <a
                   href={open.url}

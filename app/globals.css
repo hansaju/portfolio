@@ -11,6 +11,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-blue: var(--blue);
@@ -28,16 +29,17 @@
   initial-value: #8db8e8;
 }
 
-/* From the portrait: its pale backdrop and navy suit. Blue and green are the two sides of the badge. */
+/* Near-black with a little of the suit's navy. Blue and green are the two sides of the badge. */
 :root {
-  --background: #eef3f7;
-  --foreground: #10152a;
-  --muted-foreground: #566078;
-  --border: rgb(16 21 42 / 0.16);
+  --background: #0a0c13;
+  --foreground: #e9eef6;
+  --surface: #161a26;
+  --muted-foreground: #8f99ad;
+  --border: rgb(233 238 246 / 0.12);
   --blue: #8db8e8;
   --green: #86d3a2;
   --live: var(--blue);
-  color-scheme: light;
+  color-scheme: dark;
   transition: --live 0.6s;
 }
 :root[data-live="back"] {
@@ -55,7 +57,7 @@
   }
   ::selection {
     background: var(--live);
-    color: var(--foreground);
+    color: var(--background);
   }
   a,
   button,

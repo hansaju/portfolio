@@ -161,18 +161,18 @@ ${top("green")}
 /* ---------- Strap: one seamless tile; the component repeats it along the band ---------- */
 
 const band = `<!DOCTYPE html><html><head>${head}<style>
-body{width:auto;height:192px;display:inline-flex;background:${INK}}
+body{width:auto;height:192px;display:inline-flex;background:${BLUE}}
 .tile{height:192px;display:flex;align-items:center;gap:52px;padding:0 26px;position:relative}
 .tile::before,.tile::after{content:"";position:absolute;left:0;right:0;height:14px}
-.tile::before{top:0;background:${BLUE}}.tile::after{bottom:0;background:${GREEN}}
-.t{font:500 84px/1 Pixel;color:${PAPER};white-space:nowrap}
-.sq{display:flex}.sq i{width:24px;height:24px;background:${BLUE}}.sq i+i{background:${GREEN}}
+.tile::before{top:0;background:${GREEN}}.tile::after{bottom:0;background:${GREEN}}
+.t{font:500 84px/1 Pixel;color:${INK};white-space:nowrap}
+.sq{display:flex}.sq i{width:24px;height:24px;background:${INK}}.sq i+i{background:${GREEN}}
 </style></head><body><div class="tile"><span class="t">${esc(profile.name.toUpperCase())}</span><span class="sq"><i></i><i></i></span></div></body></html>`;
 
 /* ---------- Link preview and tab icon ---------- */
 
 const og = (card) => `<!DOCTYPE html><html><head>${head}<style>
-body{width:1200px;height:630px;background:#eef3f7}
+body{width:1200px;height:630px;background:#0a0c13;color:#e9eef6}
 h1{left:72px;top:72px;font:500 92px/.98 Pixel}
 p{left:76px;top:282px;width:520px;font:500 36px/1.3 Geist}
 .sq{left:76px;bottom:76px;display:flex}.sq i{width:36px;height:36px;background:${BLUE}}.sq i+i{background:${GREEN}}
