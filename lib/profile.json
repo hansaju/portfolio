@@ -8,14 +8,14 @@
   "company": { "name": "TechBrein Solutions", "since": "since May 2024" },
   "work": [
     {
-      "name": "Zero-downtime releases",
-      "meta": "CodeDeploy",
-      "note": "GitHub Actions builds and tests every push, then CodeDeploy rolls it out blue/green across EC2 Auto Scaling groups."
+      "name": "Deployed micro-services",
+      "meta": "ECS",
+      "note": "Backend micro-services released to Amazon ECS from CI/CD with no downtime: Docker build, ECR push, ECS service update."
     },
     {
       "name": "MCP and AI services",
       "meta": "ECS Fargate",
-      "note": "Two backend microservices shipped to Fargate from CI: Docker build, ECR push, ECS update. A Voice AI service runs on ECS too."
+      "note": "An MCP (Model Context Protocol) service and an AI service, both running on Fargate, plus a Voice AI service on ECS."
     },
     {
       "name": "DevSecOps pipeline",
@@ -35,13 +35,13 @@
   ],
   "contact": [
     { "name": "Email", "url": "mailto:sajuhosty@gmail.com", "copy": "sajuhosty@gmail.com", "meta": "sajuhosty@gmail.com" },
-    { "name": "Phone", "url": "tel:+918943871826", "copy": "+918943871826", "meta": "+91 89438 71826" },
-    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/muhammed-sajad-159302292", "meta": "Profile" }
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/muhammed-sajad-159302292", "meta": "Profile" },
+    { "name": "Resume", "url": "https://drive.google.com/file/d/1aGHXklwtsP6foBZXJTxV5tVjfdF7nMwO/view?usp=sharing", "meta": "PDF" }
   ],
   "credentials": [
     { "name": "AWS DevOps Engineer, Professional", "meta": "2025" },
     { "name": "AWS SysOps Administrator, Associate", "meta": "2024" },
     { "name": "BSc Computer Science, Delhi University", "meta": "2023" }
   ],
-  "stack": ["AWS", "Terraform", "Docker", "ECS", "EKS", "GitHub Actions", "Jenkins", "Trivy", "Prometheus", "Grafana", "Python", "Bash"]
+  "stack": ["AWS", "Terraform", "Docker", "ECS", "EKS", "GitHub Actions", "Jenkins", "Trivy", "Snyk", "SonarQube", "Prometheus", "Grafana", "Python", "Bash"]
 }

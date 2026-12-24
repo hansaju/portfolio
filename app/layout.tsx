@@ -5,14 +5,14 @@ import { GeistSans } from "geist/font/sans";
 import profile from "@/lib/profile.json";
 import "./globals.css";
 
-// Vercel sets its own production address at build time, so a custom domain is picked up without an edit here.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "portfolio-theta-beryl-mv8vkjb6o2.vercel.app";
+// Vercel sets the site's production address at build time, custom domain included.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const title = `${profile.name}, ${profile.role}`;
 
 export const metadata: Metadata = {
   title,
   description: profile.bio,
-  metadataBase: new URL(`https://${host}`),
+  metadataBase: host ? new URL(`https://${host}`) : undefined,
   alternates: { canonical: "/" },
   openGraph: {
     title,
