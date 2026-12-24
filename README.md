@@ -21,4 +21,4 @@ npm i --no-save playwright && npx playwright install chromium
 npm run badge
 ```
 
-The portrait on the badge is `art/portrait.png`, cut out on a transparent background.
+The portrait is `art/portrait.png`, a 100×85 pixel sprite on a transparent background. The badge script scales it up.

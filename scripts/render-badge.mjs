@@ -50,38 +50,48 @@ body{width:${W}px;height:${H}px;position:relative;overflow:hidden;font-family:Ge
 // The slot is punched through the top centre (about x 395-630, y 55-112), so nothing sits there.
 const top = (side) => `<div class="abs top"><span>${esc(profile.place)}</span><span>${side}</span></div>`;
 
-/* ---------- Front: the name, with the portrait standing in front of it ---------- */
+/* ---------- Front: the name, with the portrait under it ---------- */
 
 const front = (extra) => `<!DOCTYPE html><html><head>${head}<style>
 body{background:${BLUE}}
 .given{left:78px;top:150px;font:500 78px/1 Pixel}
 .family{left:0;width:1024px;top:222px;font:500 300px/1 Pixel;letter-spacing:-.02em;text-align:center;white-space:nowrap}
-.echo{left:0;bottom:0;width:1024px;height:1024px}
-.photo{left:0;bottom:0;width:1024px;height:1024px}
-.role{right:80px;bottom:84px;text-align:right;font:500 50px/1.16 Geist;letter-spacing:-.015em;color:${PAPER}}
+canvas{left:0;top:0}
+.role{right:80px;top:146px;text-align:right;font:500 40px/1.15 Geist;letter-spacing:-.015em}
 ${extra.css}
 </style></head><body>
 ${top("blue")}
 <p class="abs given">${esc(profile.given)}</p>
 <h1 class="abs family">${esc(profile.family.toUpperCase())}</h1>
-<canvas class="abs echo" width="1024" height="1024"></canvas>
-<img class="abs photo" src="${portrait}">
+<canvas class="abs" width="${W}" height="${H}"></canvas>
 <p class="abs role">${esc(profile.role).replace(" engineer", "<br>engineer")}</p>
 ${extra.html}
 <script>
-// His outline in big pixels, one step to the side: the standby copy every blue/green release keeps.
 window.ready = (async () => {
-  const img = document.querySelector(".photo");
+  const img = new Image();
+  img.src = "${portrait}";
   await img.decode();
-  const N = 32, cell = 1024 / N;
-  const small = new OffscreenCanvas(N, N), s = small.getContext("2d");
-  s.imageSmoothingQuality = "high";
-  s.drawImage(img, 0, 0, N, N);
-  const a = s.getImageData(0, 0, N, N).data;
-  const ctx = document.querySelector(".echo").getContext("2d");
+  const { naturalWidth: w, naturalHeight: h } = img;
+  const art = new OffscreenCanvas(w, h).getContext("2d");
+  art.drawImage(img, 0, 0);
+  const alpha = art.getImageData(0, 0, w, h).data;
+  const ctx = document.querySelector("canvas").getContext("2d");
+  const PX = 12; // one pixel of the portrait, on the card
+  const left = ${W} / 2 - 50.5 * PX; // his face is centered on column 50.5
+  const top = ${H} - h * PX;
+
+  // His outline in bigger pixels, one step to the side: the standby copy every blue/green release keeps.
+  const BLOCK = 3, SHIFT = 6;
   ctx.fillStyle = "${GREEN}";
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
-    if (a[(y * N + x) * 4 + 3] > 110) ctx.fillRect((x - 3) * cell, y * cell, cell + 0.5, cell + 0.5);
+  for (let y = h - BLOCK; y > -BLOCK; y -= BLOCK) for (let x = 0; x < w; x += BLOCK) {
+    let solid = 0;
+    for (let j = 0; j < BLOCK; j++) for (let i = 0; i < BLOCK; i++)
+      if (y + j >= 0 && x + i < w && alpha[((y + j) * w + x + i) * 4 + 3]) solid++;
+    if (solid > BLOCK * BLOCK / 2) ctx.fillRect(left + (x - SHIFT) * PX, top + y * PX, BLOCK * PX, BLOCK * PX);
+  }
+
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, left, top, w * PX, h * PX);
 })();
 </script>
 </body></html>`;
@@ -89,9 +99,8 @@ window.ready = (async () => {
 const desktopFront = front({ css: "", html: "" });
 
 const mobileFront = front({
-  css: `.role{bottom:212px;font-size:46px}
-.chip{right:72px;bottom:80px;display:flex;align-items:center;gap:18px;height:104px;padding:0 36px 0 40px;border-radius:999px;background:${GREEN};color:${INK};font:500 46px/1 Geist;white-space:nowrap}
-.chip svg{width:42px;height:42px}`,
+  css: `.chip{right:64px;bottom:60px;display:flex;align-items:center;gap:14px;height:96px;padding:0 28px 0 34px;border-radius:999px;background:${GREEN};color:${INK};font:500 44px/1 Geist;white-space:nowrap}
+.chip svg{width:40px;height:40px}`,
   html: `<a class="abs chip" data-url="${esc(email.url)}" data-label="Email">Email me${arrow}</a>`,
 });
 
