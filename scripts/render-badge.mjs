@@ -107,6 +107,10 @@ for (let y = 0; y < n; y++)
     if (qr.modules.get(x, y)) modules += `<rect x="${(x + quiet) * cell}" y="${(y + quiet) * cell}" width="${cell}" height="${cell}"/>`;
 const qrSize = (n + quiet * 2) * cell;
 
+// Short names only, spread over the height of the QR code whatever their number.
+const cardStack = profile.stack.filter((s) => s.length <= 10).slice(0, 10);
+const stackGap = (503 - 34 * cardStack.length) / (cardStack.length - 1);
+
 const desktopBack = `<!DOCTYPE html><html><head>${head}<style>
 body{background:${GREEN}}
 .lead{left:80px;top:184px;font:500 44px/1 Geist}
@@ -114,7 +118,7 @@ body{background:${GREEN}}
 .qr{left:80px;top:410px;background:${PAPER};border-radius:24px}
 .qr svg{display:block}
 .scan{left:80px;top:${410 + qrSize + 26}px;font:500 34px/1 Geist}
-.stack{left:${80 + qrSize + 48}px;top:414px;font:500 34px/1 Mono;display:grid;gap:33px}
+.stack{left:${80 + qrSize + 48}px;top:414px;font:500 34px/1 Mono;display:grid;gap:${stackGap}px}
 .creds{left:80px;right:80px;bottom:88px;display:grid}
 .creds p{display:flex;justify-content:space-between;align-items:center;height:92px;border-top:3px solid ${INK};font:500 40px/1 Geist;letter-spacing:-.02em}
 .creds b{font:500 38px/1 Pixel}
@@ -124,7 +128,7 @@ ${top("green")}
 <p class="abs mail">${esc(email.meta)}</p>
 <div class="abs qr"><svg width="${qrSize}" height="${qrSize}" viewBox="0 0 ${qrSize} ${qrSize}" fill="${INK}">${modules}</svg></div>
 <p class="abs scan">Scan for LinkedIn</p>
-<div class="abs stack">${profile.stack.filter((s) => s.length <= 10).slice(0, 8).map((s) => `<span>${esc(s)}</span>`).join("")}</div>
+<div class="abs stack">${cardStack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
 <div class="abs creds">${profile.credentials.map((c) => `<p><span>${esc(c.name)}</span><b>${esc(c.meta)}</b></p>`).join("")}</div>
 </body></html>`;
 

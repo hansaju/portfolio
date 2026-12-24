@@ -10,8 +10,8 @@
   },
   {
     "face": "back",
-    "label": "Zero-downtime releases",
-    "note": "GitHub Actions builds and tests every push, then CodeDeploy rolls it out blue/green across EC2 Auto Scaling groups.",
+    "label": "Deployed micro-services",
+    "note": "Backend micro-services released to Amazon ECS from CI/CD with no downtime: Docker build, ECR push, ECS service update.",
     "x": 0.0703,
     "y": 0.1486,
     "w": 0.8594,
@@ -20,7 +20,7 @@
   {
     "face": "back",
     "label": "MCP and AI services",
-    "note": "Two backend microservices shipped to Fargate from CI: Docker build, ECR push, ECS update. A Voice AI service runs on ECS too.",
+    "note": "An MCP (Model Context Protocol) service and an AI service, both running on Fargate, plus a Voice AI service on ECS.",
     "x": 0.0703,
     "y": 0.2125,
     "w": 0.8594,
@@ -64,8 +64,8 @@
   },
   {
     "face": "back",
-    "label": "Phone",
-    "url": "tel:+918943871826",
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/muhammed-sajad-159302292",
     "x": 0.0703,
     "y": 0.6,
     "w": 0.8594,
@@ -73,8 +73,8 @@
   },
   {
     "face": "back",
-    "label": "LinkedIn",
-    "url": "https://www.linkedin.com/in/muhammed-sajad-159302292",
+    "label": "Resume",
+    "url": "https://drive.google.com/file/d/1aGHXklwtsP6foBZXJTxV5tVjfdF7nMwO/view?usp=sharing",
     "x": 0.0703,
     "y": 0.6639,
     "w": 0.8594,
